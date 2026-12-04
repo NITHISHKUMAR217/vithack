@@ -1,0 +1,17 @@
+{
+  "name": "clashmind-war-room-project",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "demo": "node portable/server.mjs",
+    "test": "node --test tests/engine.test.mjs tests/api.test.mjs",
+    "package:demo": "node scripts/package-demo.mjs",
+    "frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "build:static": "node scripts/build-static.mjs"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

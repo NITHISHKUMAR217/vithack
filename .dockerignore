@@ -1,0 +1,13 @@
+.git
+.env
+.venv
+data
+node_modules
+frontend/node_modules
+frontend/dist
+dist
+demo-dist
+__pycache__
+*.log
+CLASHMIND_DEMO.html
+CLASHMIND_VIDEO_DEMO.html

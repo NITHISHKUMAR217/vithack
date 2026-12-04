@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+data/
+*.db
+scripts/python/
+scripts/python-runtime.zip
+*.log
+demo-dist/
+CLASHMIND_DEMO.html
+CLASHMIND_VIDEO_DEMO.html
+.openai/*.tar*

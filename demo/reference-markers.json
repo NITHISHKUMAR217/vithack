@@ -1,0 +1,15 @@
+{
+  "description": "Manual visual annotations of the user's supplied coc screen shot.jpeg. These are reference marks, not model detections. Review and correct before planning.",
+  "width": 1600,
+  "height": 727,
+  "buildings": [
+    {"id":"reference-th","label":"Town Hall","x":0.4906,"y":0.4897,"width":0.055,"height":0.10,"source":"manual","confidence":null},
+    {"id":"reference-eagle","label":"Eagle Artillery","x":0.4606,"y":0.234,"width":0.055,"height":0.11,"source":"manual","confidence":null},
+    {"id":"reference-inferno-east","label":"Inferno Tower","x":0.545,"y":0.4388,"width":0.035,"height":0.10,"source":"manual","confidence":null},
+    {"id":"reference-inferno-south","label":"Inferno Tower","x":0.4325,"y":0.6657,"width":0.035,"height":0.10,"source":"manual","confidence":null},
+    {"id":"reference-wizard-north","label":"Wizard Tower","x":0.6419,"y":0.1252,"width":0.04,"height":0.09,"source":"manual","confidence":null},
+    {"id":"reference-wizard-west","label":"Wizard Tower","x":0.2794,"y":0.604,"width":0.04,"height":0.09,"source":"manual","confidence":null},
+    {"id":"reference-wizard-core","label":"Wizard Tower","x":0.5281,"y":0.5488,"width":0.04,"height":0.09,"source":"manual","confidence":null},
+    {"id":"reference-wizard-east","label":"Wizard Tower","x":0.6313,"y":0.633,"width":0.04,"height":0.09,"source":"manual","confidence":null}
+  ]
+}

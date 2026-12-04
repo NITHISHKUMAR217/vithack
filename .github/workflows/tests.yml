@@ -1,0 +1,17 @@
+name: Validate evidence rules and APIs
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/engine.test.mjs tests/api.test.mjs
+      - run: node --check frontend/src/app.mjs
+      - run: node scripts/build-static.mjs
