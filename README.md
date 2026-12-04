@@ -4,9 +4,17 @@
 
 Observation-only tactical companion for a VIT hackathon. You play on your Android phone. This application watches a replay, screenshot, OBS camera or user-selected mirrored window and provides advisory guidance. It never taps, deploys, modifies the game, reads game memory or sends input to a phone.
 
-## Fastest demonstration: your actual video, no install
+## Live hosted demo
 
-Open **CLASHMIND_VIDEO_DEMO.html** in Edge or Chrome. It embeds the supplied WhatsApp MP4 and the provided base screenshot. No network connection or API key is required. The lighter **CLASHMIND_DEMO.html** supports importing any compatible local video or screenshot.
+**[Open ClashMind](https://nithishkumar217.github.io/vithack/)**
+
+The public GitHub Pages demo runs entirely in your browser. Click **Try training scenario**, then **Run war room**, and open **Attack strategy** to compare approaches and animate the sequence. Alternatively, import your own video or screenshot and confirm manual annotations and your army. Records are stored in this browser using IndexedDB. No API keys are needed. The Python/Node server APIs, OpenCV and SQLite are available in the source for local setup; they are not hosted by GitHub Pages.
+
+GitHub Pages publishes `docs/index.html` from `main`. After changing frontend logic or styles, run `node scripts/package-demo.mjs` and copy the generated `CLASHMIND_DEMO.html` to `docs/index.html` before committing. Keep `docs/.nojekyll`.
+
+## Local demonstration files
+
+Run `node scripts/package-demo.mjs` to generate **CLASHMIND_DEMO.html**, then open it in Edge or Chrome to import your local video or screenshot. No network connection or API key is required. If your private local copy also contains the optional raw media under `demo/`, the script additionally generates **CLASHMIND_VIDEO_DEMO.html** with that video embedded. Raw supplied media and generated demo HTML files are not committed in this repository; the hosted build is committed at `docs/index.html`.
 
 1. In Battle monitor, your replay loads automatically. Press **Start analysis** to play it with periodic local pixel measurements and situational advice.
 2. Scrub to a clear base view and choose **Capture frame**. This pauses the clip and creates a frozen image for stable annotations. Alternatively, **Open provided base reference** loads the separate supplied village screenshot with eight manual visual reference annotations.
@@ -113,7 +121,7 @@ Mirror your Android screen using your chosen mirroring tool, then click **Share 
 - Upgrade costs, durations, maximum levels, unlocks, affordability and army housing are not backed by current game tables. Confirm them in game. Builder-free status is advisory and lab work should be checked separately.
 - Live analysis is sampled at up to one frame every two seconds with a single outstanding request. Frozen-frame coordinates are never reused on a moving camera. Recapture and annotate after changing the view.
 - Supported videos depend on the browser's installed codecs; H.264 MP4 is a practical demo format. Captured images are capped/resized; uploaded images are limited to 8 MB and API requests to 12 MB.
-- Single-user local prototype. No account system, public hosting configuration or production hardening is included. Keep server binds on loopback.
+- Single-user prototype with a public, browser-only GitHub Pages demo. No account system or production backend hardening is included. Keep local Python/Node server binds on loopback.
 
 ## Validation
 
@@ -124,7 +132,7 @@ node --test tests/engine.test.mjs tests/api.test.mjs
 
 The Node suite covers unknown-evidence behavior, verified-base gating, conservation of selected troops, withholding unconfirmed spells, telemetry changes, readiness, upgrade exclusions, input validation, SQLite record reads/writes, image persistence and masked WebSocket messages split across TCP chunks. Tests use a fresh temporary database and do not add results to your demo history.
 
-On this laptop the single-file interface and embedded video were opened in Edge. Package server DNS and local server loopback access were blocked in the execution environment, and Python was unavailable. Therefore the React production build, Python tests, real camera permissions, trained YOLO/OCR and external LLM were **not verified here**. The Node API tests invoke the actual request handler directly; the WebSocket test exercises framing through the actual upgrade handler, without claiming a cross-process browser/server network test.
+GitHub Actions passed all 17 Node tests and the static build. The live GitHub Pages demo was opened in Edge, and its training scenario, agent orchestration and two tactical approaches were verified. On this laptop the single-file interface and embedded video were also opened in Edge. Package server DNS and local server loopback access were blocked in the execution environment, and Python was unavailable. Therefore the React production build, Python tests, real camera permissions, trained YOLO/OCR and external LLM were **not verified here**. The Node API tests invoke the actual request handler directly; the WebSocket test exercises framing through the actual upgrade handler, without claiming a cross-process browser/server network test.
 
 ## Project structure
 
